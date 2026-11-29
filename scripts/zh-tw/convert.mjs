@@ -803,6 +803,25 @@ sub("book/33-殘疾之後怎麼活.md", [
 // or renumbers an entry the conversion fails loudly instead of
 // silently localizing the wrong entry or dropping the rewrite on the
 // next daily sync.
+/** 以單一檔案句柄就地覆寫既有檔案，避免檢查/讀取與寫入之間產生 TOCTOU 競態條件。 */
+function overwriteExistingFile(target, transform, missingMsg) {
+  let fd;
+  try {
+    fd = fs.openSync(target, 'r+');
+  } catch (err) {
+    if (err.code === 'ENOENT') throw new Error(missingMsg);
+    throw err;
+  }
+  try {
+    const text = fs.readFileSync(fd, 'utf8');
+    const next = transform(text);
+    fs.ftruncateSync(fd, 0);
+    fs.writeSync(fd, next, 0, 'utf8');
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
 {
   const locDir = path.join(root, 'scripts/zh-tw/localize');
   const indexPath = path.join(locDir, 'index.json');
@@ -811,32 +830,33 @@ sub("book/33-殘疾之後怎麼活.md", [
     let applied = 0;
     for (const item of index) {
       const target = path.join(root, item.file);
-      if (!fs.existsSync(target)) throw new Error(`convert.mjs: localize target file missing: ${item.file}`);
       const override = fs.readFileSync(path.join(locDir, item.override), 'utf8').replace(/\s+$/, '');
-      const text = fs.readFileSync(target, 'utf8');
-      if (item.intro) {
-        // Chapter intro override: replace everything before the first
-        // entry heading, after checking the current intro still starts
-        // with the expected text (upstream edits fail loudly).
-        const firstHead = text.search(/^### /m);
-        if (firstHead < 0) throw new Error(`convert.mjs: localize intro: no entries found in ${item.file}`);
-        const introNow = text.slice(0, firstHead).replace(/\s+$/, '');
-        const at = introNow.indexOf(item.expect);
-        if (at < 0) throw new Error(`convert.mjs: localize intro mismatch in ${item.file}: expected intro to contain "${item.expect}" — upstream changed this intro; re-verify the Taiwan rewrite before updating the index`);
-        fs.writeFileSync(target, introNow.slice(0, at) + override + '\n\n' + text.slice(firstHead));
-        applied++;
-        continue;
-      }
-      const heads = [...text.matchAll(/^### .*$/gm)];
-      const h = heads[item.no - 1];
-      if (!h) throw new Error(`convert.mjs: localize entry ${item.no} not found in ${item.file}`);
-      const actualTitle = h[0].replace(/^### /, '');
-      if (actualTitle !== item.title) throw new Error(`convert.mjs: localize title mismatch in ${item.file} #${item.no}: expected "${item.title}", found "${actualTitle}" — upstream changed this entry; re-verify the Taiwan rewrite before updating the index`);
-      const start = h.index;
-      const hasNext = item.no < heads.length;
-      const end = hasNext ? heads[item.no].index : text.length;
-      const next = text.slice(0, start) + override + (hasNext ? '\n\n' + text.slice(end) : '\n');
-      fs.writeFileSync(target, next);
+      overwriteExistingFile(
+        target,
+        text => {
+          if (item.intro) {
+            // Chapter intro override: replace everything before the first
+            // entry heading, after checking the current intro still starts
+            // with the expected text (upstream edits fail loudly).
+            const firstHead = text.search(/^### /m);
+            if (firstHead < 0) throw new Error(`convert.mjs: localize intro: no entries found in ${item.file}`);
+            const introNow = text.slice(0, firstHead).replace(/\s+$/, '');
+            const at = introNow.indexOf(item.expect);
+            if (at < 0) throw new Error(`convert.mjs: localize intro mismatch in ${item.file}: expected intro to contain "${item.expect}" — upstream changed this intro; re-verify the Taiwan rewrite before updating the index`);
+            return introNow.slice(0, at) + override + '\n\n' + text.slice(firstHead);
+          }
+          const heads = [...text.matchAll(/^### .*$/gm)];
+          const h = heads[item.no - 1];
+          if (!h) throw new Error(`convert.mjs: localize entry ${item.no} not found in ${item.file}`);
+          const actualTitle = h[0].replace(/^### /, '');
+          if (actualTitle !== item.title) throw new Error(`convert.mjs: localize title mismatch in ${item.file} #${item.no}: expected "${item.title}", found "${actualTitle}" — upstream changed this entry; re-verify the Taiwan rewrite before updating the index`);
+          const start = h.index;
+          const hasNext = item.no < heads.length;
+          const end = hasNext ? heads[item.no].index : text.length;
+          return text.slice(0, start) + override + (hasNext ? '\n\n' + text.slice(end) : '\n');
+        },
+        `convert.mjs: localize target file missing: ${item.file}`
+      );
       applied++;
     }
     console.log(`localized ${applied} entries`);
@@ -855,8 +875,8 @@ sub("book/33-殘疾之後怎麼活.md", [
     for (const name of fs.readdirSync(docsDir).sort()) {
       if (!name.endsWith('.md')) continue;
       const target = path.join(root, 'docs', name);
-      if (!fs.existsSync(target)) throw new Error(`convert.mjs: localize-docs target missing: docs/${name}`);
-      fs.writeFileSync(target, fs.readFileSync(path.join(docsDir, name), 'utf8'));
+      const docContent = fs.readFileSync(path.join(docsDir, name), 'utf8');
+      overwriteExistingFile(target, () => docContent, `convert.mjs: localize-docs target missing: docs/${name}`);
       applied++;
     }
     console.log(`localized ${applied} docs`);

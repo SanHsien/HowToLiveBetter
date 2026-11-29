@@ -7,7 +7,11 @@ import vm from 'node:vm';
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
 const html = read('selfcheck.html');
-const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
+const openTag = '<script>';
+const closeTag = '</script>';
+const openIdx = html.lastIndexOf(openTag);
+const closeIdx = openIdx >= 0 ? html.indexOf(closeTag, openIdx + openTag.length) : -1;
+const script = openIdx >= 0 && closeIdx >= 0 ? html.slice(openIdx + openTag.length, closeIdx) : '';
 assert.ok(script, '找不到自查頁指令碼');
 const parts = Object.fromEntries(readdirSync(new URL('book/', root))
   .filter(f => f.endsWith('.md')).map(f => [`book/${f}`, read(`book/${f}`)]));

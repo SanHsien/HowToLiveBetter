@@ -35,6 +35,28 @@ export function stripBackLink(md) {
   return md.replace(/^\[← 回總目錄\]\([^)]*\)\s*\n/, '');
 }
 
+/** 反覆移除 HTML 標籤直到不動點，避免巢狀或跨段殘留。 */
+export function stripHtmlTags(s) {
+  let out = s;
+  let prev;
+  do {
+    prev = out;
+    out = out.replace(/<[^>]+>/g, '');
+  } while (out !== prev);
+  return out;
+}
+
+/** 反覆移除 HTML 註釋直到不動點，避免巢狀或跨段殘留。 */
+export function stripHtmlComments(s) {
+  let out = s;
+  let prev;
+  do {
+    prev = out;
+    out = out.replace(/<!--[\s\S]*?-->/g, '');
+  } while (out !== prev);
+  return out;
+}
+
 // README 裡從某個標題到下一個標題之間的一段
 export function readBook() {
   const readme = read('README.md');
@@ -46,7 +68,7 @@ export function readBook() {
     return lines.slice(a, b).join('\n');
   };
   const description = between('# 高性價比人生指南', '[![')
-    .split('\n').slice(1).map(l => l.replace(/<[^>]+>/g, '').trim()).filter(Boolean).join('');
+    .split('\n').slice(1).map(l => stripHtmlTags(l).trim()).filter(Boolean).join('');
   const frontMd = between('## 這本書想回答的問題', '## 目錄');
   const contentsMd = between('## 目錄', '## 正文')
     .split('\n\n').filter(p => !p.includes('index.html')).join('\n\n');

@@ -6,7 +6,7 @@ import { resolve, dirname, posix } from 'node:path';
 import { zip } from '../lib/zip.mjs';
 import { Marked, Tokenizer } from 'marked';
 import { splitLongItems } from '../lib/split-items.mjs';
-import { ROOT, REPO, SITE, TITLE, read, readBook, gitCommit, buildStamp, stripBackLink } from '../lib/book.mjs';
+import { ROOT, REPO, SITE, TITLE, read, readBook, gitCommit, buildStamp, stripBackLink, stripHtmlTags } from '../lib/book.mjs';
 
 const OUT = resolve(ROOT, process.argv[2] ?? 'dist/HowToLiveBetter.epub');
 const RELEASE = `${REPO}/releases/download/epub-latest/HowToLiveBetter.epub`;
@@ -15,7 +15,7 @@ const NOW = new Date();
 const COMMIT = gitCommit();
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const plain = html => html.replace(/<[^>]+>/g, '');
+const plain = html => stripHtmlTags(html);
 
 // ---------- 從 README 取內容與文件清單 ----------
 const book = readBook();

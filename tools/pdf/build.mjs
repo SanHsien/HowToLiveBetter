@@ -6,7 +6,7 @@
 import { writeFileSync, mkdirSync, statSync } from 'node:fs';
 import { resolve, dirname, posix, basename } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { ROOT, REPO, SITE, TITLE, read, readBook, gitCommit, buildStamp, stripBackLink } from '../lib/book.mjs';
+import { ROOT, REPO, SITE, TITLE, read, readBook, gitCommit, buildStamp, stripBackLink, stripHtmlComments } from '../lib/book.mjs';
 import { splitLongItems } from '../lib/split-items.mjs';
 
 const OUT = resolve(ROOT, process.argv[2] ?? 'dist/HowToLiveBetter.pdf');
@@ -61,8 +61,7 @@ function rewriteLinks(md, src) {
 }
 
 const body = pages.map(p => {
-  const md = rewriteLinks(p.md, p.src)
-    .replace(/<!--[\s\S]*?-->/g, '')                       // 成本標籤這類 HTML 註釋不進 PDF
+  const md = stripHtmlComments(rewriteLinks(p.md, p.src)) // 成本標籤這類 HTML 註釋不進 PDF
     .replace(/^(# .+?)\s*$/m, `$1 {#${p.anchor}}`);        // 給這一頁的一級標題掛錨點
   if (!md.includes(`{#${p.anchor}}`)) throw new Error(`${p.src} 裡沒找到一級標題，掛不上錨點`);
   return md.trim();

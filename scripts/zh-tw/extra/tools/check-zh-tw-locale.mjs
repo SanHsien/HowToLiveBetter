@@ -72,11 +72,22 @@ function clauseOk(clause) {
 
 // 掃描對象是 Markdown／HTML 原文，讀者看到的是去掉行內標記後的
 // 文字。先換成可見文字，「先打 **120**」這類寫法才攔得下來。
+function stripHtmlTags(s) {
+  let out = s;
+  let prev;
+  do {
+    prev = out;
+    out = out.replace(/<[^>]+>/g, '');
+  } while (out !== prev);
+  return out;
+}
+
 function visibleText(s) {
-  return s
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/<[^>]+>/g, '')
+  return stripHtmlTags(
+    s
+      .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  )
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/__([^_]+)__/g, '$1')
     .replace(/`([^`]+)`/g, '$1');

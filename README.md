@@ -321,3 +321,6 @@ A 級只說明「有具體數字、出處可核」，不說明這個數字一定
 
 程式碼用 [MIT](LICENSE-CODE)，範圍是 tools/、skills/、index.html 和 .github/。著作權標示是 Copyright (c) 2026 eternity4719。改程式時保留這段宣告。CC BY 4.0 不管這一部分，MIT 也不把正文變成可以不署名就轉載。
 
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)

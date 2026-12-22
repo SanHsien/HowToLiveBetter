@@ -27,7 +27,7 @@ SSOT 自 2026-10-23 起啟用；早於此日、要求暫停 SSOT 的舊記憶已
 
 ## 動手前與完成前
 
-1. **在 `main` 上做，不開分支、不開 PR。** 維護者全專案通用慣例：個人維護，push 本身就是備份。
+1. **分支＋worktree 開發，不開 PR。** 依 SSOT `C:\GitHub\agent-assets\rules\GLOBAL_RULES.md` 第 20 條（維護者 2026-12-22）：worktree 開在 `D:\AgentData\worktrees\HowToLiveBetter\<任務名>`、小步 commit、測試綠才 `merge --ff-only` 回 main 再推；只改一兩行文件且沒有其他 agent 在本 repo 時可直接在 main 改。
 2. 跑 `pwsh -NoProfile -File tools\dev_check.ps1` 確認起點與終點皆為全綠。
 3. 任何維護或治理工具修改，必須有對應測試覆蓋。
 

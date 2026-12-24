@@ -140,6 +140,18 @@ export const PROTECT = [
   // are left alone). Protect both spellings; the edition's form is 敗血症.
   ['败血症', '\u0001SEPSIS\u0001'],
   ['敗血症', '\u0001SEPSIS\u0001'],
+  // 托婴中心 / 托嬰中心 (infant daycare center): tw2 renders 托 as 託,
+  // but the Taiwan statutory term (《兒童及少年福利機構設置標準》) is
+  // 托嬰中心. Protect both spellings; the edition's form is 托嬰中心
+  // (issue #26). Upstream has no 托婴 occurrence, so this only pins the
+  // Taiwan-authored localize text to a fixed point.
+  ['托婴中心', '\u0001DAYCARE\u0001'],
+  ['托嬰中心', '\u0001DAYCARE\u0001'],
+  // 送托 (send a child to daycare): tw2 renders 托 as 託, but the Taiwan
+  // official term (衛福部托育補助要點) is 送托. Protect both spellings;
+  // the edition's form is 送托 (issue #26).
+  ['送托', '\u0001SENDTO\u0001'],
+  ['送託', '\u0001SENDTO\u0001'],
 ];
 
 export const restore = (t) => {
@@ -177,6 +189,8 @@ export const restore = (t) => {
   t = t.split('\u0001POSSESSOR\u0001').join('占有人');
   t = t.split('\u0001FILENAME\u0001').join('檔名');
   t = t.split('\u0001SEPSIS\u0001').join('敗血症');
+  t = t.split('\u0001DAYCARE\u0001').join('托嬰中心');
+  t = t.split('\u0001SENDTO\u0001').join('送托');
   return t;
 };
 

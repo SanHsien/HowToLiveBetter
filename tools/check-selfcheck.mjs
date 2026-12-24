@@ -65,7 +65,7 @@ assert.equal(run("Object.values(RENAMED_KEYS).every(k => GROUPS.flatMap(g => g.q
 for (const key of ['濃煙關門', '綜合所得稅結算申報', '眷屬依附加保']) {
   const question = run(`GROUPS.flatMap(g => g.qs).find(q => q.key === ${JSON.stringify(key)})`);
   run(`ans[${JSON.stringify(`${question.sec}:${key}`)}] = 'y'`);
-  assert.equal(question.rev, 2, `${key}必須升版，擋住已遷移並存回的舊答案`);
+  assert.equal(question.rev, key === '濃煙關門' ? 2 : 3, `${key}必須升版，擋住已遷移並存回的舊答案`);
   assert.equal(run(`ans[qid(GROUPS.flatMap(g => g.qs).find(q => q.key === ${JSON.stringify(key)}))]`),
     undefined, `${key}改題後必須重新回答`);
   run(`delete ans[${JSON.stringify(`${question.sec}:${key}`)}]`);

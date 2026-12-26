@@ -1,9 +1,9 @@
 {
   "repo": "https://github.com/eternity4719/HowToLiveBetter.git",
   "branch": "main",
-  "reviewed_through": "008e5d20ca17d39f9ee666adc95e1d030159d0d3",
-  "reviewed_date": "2026-12-25",
-  "reviewed_pr_through": 192,
+  "reviewed_through": "f47ddcde08955b6d89d22a3723bab213d01a6082",
+  "reviewed_date": "2026-12-26",
+  "reviewed_pr_through": 196,
   "reviewed_issue_through": 195,
   "track": "commit",
   "decision_log": "docs/UPSTREAM.md",

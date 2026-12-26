@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
-    [switch]$Quick
+    # 上游有新項目不代表本 repo 壞掉，由每週的 upstream-check.yml 提醒；要在本機一起查時才加。
+    [switch]$Upstream
 )
 
 Set-StrictMode -Version Latest
@@ -52,7 +53,7 @@ Invoke-Step -Label "Pytest maintenance suite" -Exe $pythonExe -Arguments @("-m",
 Invoke-Step -Label "Markdown 相對連結校驗 (check_links.py)" -Exe $pythonExe -Arguments @("tools/check_links.py")
 
 # 4. 雙軸上游增量檢查（直接繁中上游 doggy8088 + 根原作上游 eternity4719）
-if (-not $Quick) {
+if ($Upstream) {
     Invoke-Step -Label "直接上游增量檢查 (doggy8088)" -Exe $pythonExe -Arguments @("tools/check_upstream_updates.py", "--baseline", "tools/upstream_baseline.json", "--strict")
     Invoke-Step -Label "根原作上游增量檢查 (eternity4719)" -Exe $pythonExe -Arguments @("tools/check_upstream_updates.py", "--baseline", "tools/upstream_root_baseline.json", "--output", "upstream-root-review-report.md", "--strict")
 }

@@ -32,7 +32,7 @@
    - Python 靜態檢查（`ruff check .`、`ruff format --check .`）。
    - 單元測試（`pytest -q`，驗證維護工具合約）。
    - 維護文件相對連結校驗（`tools/check_links.py`）。
-   - 雙軸上游水位狀態檢查（`doggy8088` 與 `eternity4719`）。
+   - 雙軸上游水位狀態檢查（`doggy8088` 與 `eternity4719`）：2026-12-26 起只在加 `-Upstream` 時跑。先前上游一有新提交，`main` 與每個 PR 的 CI 就變紅；提醒改由每週的 `upstream-check.yml` 負責。
 
 ## 2026-11-09：上游引進原則（中國當地資料不引進，除非上游引進；科學勘誤轉繁中後引進）
 

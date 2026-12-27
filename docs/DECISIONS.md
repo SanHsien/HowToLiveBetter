@@ -192,3 +192,9 @@
 維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。Linux 那一份已移除；`tools/dev_check.ps1` 在 Windows 跑同一套檢查。
 
 **重審條件**：要在 Linux 或 macOS 上實際使用時。
+
+## 2026-12-28 回貢紀錄複核
+
+路線圖提到的兩件事都有既有回貢紀錄。直接上游已關閉 [Issue #15](https://github.com/doggy8088/HowToLiveBetter/issues/15) 與 [Issue #16](https://github.com/doggy8088/HowToLiveBetter/issues/16)，分別由 [PR #17](https://github.com/doggy8088/HowToLiveBetter/pull/17) 與 [PR #18](https://github.com/doggy8088/HowToLiveBetter/pull/18) 採用。後續出生文件用字另見 [Issue #26](https://github.com/doggy8088/HowToLiveBetter/issues/26)。
+
+比對 `upstream/zh-tw` 的 `1e2513b` 與本地 `68f343d`，第 34 節第 9 條均使用「乙醯胺酚」兩次。孩子出生文件已採台灣版，兩份檔案只差哺集乳時間那一行的表述。原提案已落實，無須重複開單。此次只核對回貢與版本差異，未重新審定醫療或法規內容。

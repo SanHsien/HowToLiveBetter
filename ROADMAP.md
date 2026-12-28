@@ -1,22 +1,23 @@
 # 路線圖
 
 > 本 repo 後續工作的單一真相源。做完一項，就在同一個 commit 刪掉那一列；新工作只加在這裡。
-> commit 審核水位更新至 2026-11-22；PR、Issue 水位分開記錄，開工前先重查 GitHub。
+> 提交審查更新至 2026-12-29。PR 與 Issue 另計，開工前先重查 GitHub。
 
 ## 現況
 `doggy8088/HowToLiveBetter`（繁中在地化）與 `eternity4719/HowToLiveBetter`（原作主線）之雙軸追蹤維護 fork。
-- 直接上游審到：commit `5f93016`、PR #24、Issue #20（見 `tools/upstream_baseline.json`）。
-- 根原作上游審到：commit `49fceab`、PR #180、Issue #177（見 `tools/upstream_root_baseline.json`）。
+- 直接上游審到：commit `1e2513b`、PR #28、Issue #26（見 `tools/upstream_baseline.json`）。
+- 根原作上游審到：commit `f47ddcd`、PR #196、Issue #197（見 `tools/upstream_root_baseline.json`）。
 - 授權比照上游：內容 CC BY 4.0，程式碼 MIT License。
 - 維護門禁已建立 Windows-first 雙軸驗收管線（`tools/dev_check.ps1`），一切以台灣正確資料、台灣繁體中文用語與現行法規為最高準則。
 - 發布只保留自動同步的 `epub-latest`（含 EPUB、PDF、離線 HTML、Anki 產物）；`v1.0.0` 已於 2026-11-10 依維護者指示刪除。
 
-2026-12-28 核對直接上游的繁中分支。第 34 節用語與孩子出生文件已透過 Issue #15、#16 回饋，見 [覆核紀錄](REVIEW.md)。
+2026-12-29 已審直接上游五筆更新。修正急救電話轉換誤改按壓頻率的問題，補回避難標題的交叉引用。詳見 [覆核紀錄](REVIEW.md) 和[裁決](docs/DECISIONS.md)。原有的兩項回饋已由上游採用。
 
 ## 近期：可以直接動手
 
 | 項目 | 為什麼 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
+| 分開複核 `a46a3ba`、`2f5909b` 尚未移植的內容 | 直接上游已同步原作至 `f47ddcd`，整批合併會與本版 14 篇正文衝突 | 先比對既有台灣條目和原始研究。逐項補台灣官方依據，再更新對應的轉換來源、引用與統計。已完成的修正不重搬 | 維護者 | [本輪範圍](docs/UPSTREAM.md) |
 
 ## 中期：等條件成立再做
 | 項目 | 觸發條件 | 驗收方式 | 建議執行者 | 證據 |

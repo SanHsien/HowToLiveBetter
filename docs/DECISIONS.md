@@ -198,3 +198,11 @@
 路線圖提到的兩件事都有既有回貢紀錄。直接上游已關閉 [Issue #15](https://github.com/doggy8088/HowToLiveBetter/issues/15) 與 [Issue #16](https://github.com/doggy8088/HowToLiveBetter/issues/16)，分別由 [PR #17](https://github.com/doggy8088/HowToLiveBetter/pull/17) 與 [PR #18](https://github.com/doggy8088/HowToLiveBetter/pull/18) 採用。後續出生文件用字另見 [Issue #26](https://github.com/doggy8088/HowToLiveBetter/issues/26)。
 
 比對 `upstream/zh-tw` 的 `1e2513b` 與本地 `68f343d`，第 34 節第 9 條均使用「乙醯胺酚」兩次。孩子出生文件已採台灣版，兩份檔案只差哺集乳時間那一行的表述。原提案已落實，無須重複開單。此次只核對回貢與版本差異，未重新審定醫療或法規內容。
+
+## 2026-12-29 台灣版急救電話與按壓頻率
+
+本版第 13 節的轉換程式曾把夾在兩個空格間的 `120` 全部改為 `119`。因此嬰幼兒心肺復甦的按壓頻率上限也被改成 119，正文和 `localize/13__44.md` 都保留了錯字。這次把兩處改回每分鐘 100 到 120 次。依據是[衛生福利部《民眾版心肺復甦術參考指引摘要表》](https://tw-aed.mohw.gov.tw/UploadContent/2021CPR.pdf)第 1 頁「快快壓」一列和第 4 頁兒童版流程圖。原有文獻與證據等級保留。
+
+[消防署報案專線問答](https://www.nfa.gov.tw/cht/index.php?article_id=31&code=list&flag=detail&ids=21)說明緊急救護使用 119。轉換只在叫救護車、撥號等語境處理號碼，保留按壓次數、容量和其他數量。第 6、35 節引用本版既有的火災避難標題，核對[消防署逃生避難原則](https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=1468&article_id=20255)。沒有根據這幾份資料改寫其他醫療建議。
+
+感謝 [doggy8088/HowToLiveBetter](https://github.com/doggy8088/HowToLiveBetter) 的 `a46a3ba` 和 `86ec75e` 指出標題與交叉引用缺口。依 MIT 授權採用避難文字的兩處錨點修正，電話部分改用語境判斷，讓產生器從校正後的標題重建引用表。正文沿用 CC BY 4.0。五筆逐項取捨見[雙上游紀錄](UPSTREAM.md)。

@@ -132,3 +132,45 @@ for (const [before, after] of [
   assert.ok(readFileSync('selfcheck.html', 'utf8').includes(`hint:'${after}'`));
 }
 """)
+
+
+def test_emergency_numbers_do_not_change_cpr_rates_or_volumes() -> None:
+    chapter = (ROOT / "book/13-緊急情況.md").read_text(encoding="utf-8")
+    entry = (ROOT / "scripts/zh-tw/localize/13__44.md").read_text(encoding="utf-8")
+    assert entry.strip() in chapter
+    assert "頻率每分鐘 100 到 120 次" in entry
+    assert "每分鐘 100 到 119" not in chapter
+
+
+def test_emergency_edition_edits_are_scoped_and_repeatable() -> None:
+    node_eval(r"""
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const source = readFileSync('scripts/zh-tw/convert.mjs', 'utf8');
+const original = '第 13 節第 24 條（火災時貼地爬）';
+const localized = '第 13 節第 24 條（小火快逃，濃煙關門）';
+const chapter = 'book/13-緊急情況.md';
+const fire = ['book/06-反面清單.md', 'book/35-大災難.md'];
+const content = new Map(fire.map(f => [f, original]));
+const calls = '先打 120\r\n打完 120 別掛，呼叫120救護車。等 120 更穩妥。' +
+  '撥打急救電話120。撥「120」。叫 120、打 110/120';
+const expected = '先打 119\r\n打完 119 別掛，呼叫119救護車。等 119 更穩妥。' +
+  '撥打急救電話119。撥「119」。叫 119、打 110 或 119';
+const units = '100 到 120 次，120 至 240 毫升，距離 120 公尺，' +
+  '等 120 秒，打 1200，打 120 下，打 120.5 毫升。';
+content.set(chapter, [calls, units, '很難叫醒的先打 120'].join('\n'));
+const context = vm.createContext({
+  read: f => content.get(f), write: (f, t) => content.set(f, t),
+  fs: {existsSync: () => true}, path: {join: (_, f) => f}, root: '',
+});
+const sub = source.slice(
+  source.indexOf('const UNMATCHED_EDITS ='), source.indexOf('const subAllFiles ='));
+vm.runInContext(sub, context);
+const edits = source.match(/^sub\('book\/(?:06-|13-|35-)[^']+', \[[\s\S]*?^\]\);/gm);
+for (let pass = 0; pass < 2; pass++) {
+  for (const block of edits) vm.runInContext(block, context);
+  assert.equal(content.get(chapter), [expected, units, '很難叫醒的先打 119'].join('\n'));
+  for (const file of fire) assert.equal(content.get(file), localized);
+}
+""")

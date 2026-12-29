@@ -122,11 +122,22 @@ const sub = (f, pairs) => {
   let t = read(f);
   const orig = t;
   for (const [a, b] of pairs) {
-    const literal = typeof a === 'string';
-    if (RECORD_UNMATCHED && (literal ? !t.includes(a) : t.search(a) < 0)) {
+    // Split by type so a literal pair never reaches a regex API.
+    let found;
+    let next;
+    if (a instanceof RegExp) {
+      a.lastIndex = 0;
+      found = a.test(t);
+      a.lastIndex = 0;
+      next = t.replace(a, b);
+    } else {
+      found = t.includes(a);
+      next = t.split(a).join(b);
+    }
+    if (RECORD_UNMATCHED && !found) {
       UNMATCHED_EDITS.push(`${f} :: ${String(a).slice(0, 60)}`);
     }
-    t = literal ? t.split(a).join(b) : t.replace(a, b);
+    t = next;
   }
   if (t !== orig) write(f, t);
 };

@@ -206,3 +206,9 @@
 [消防署報案專線問答](https://www.nfa.gov.tw/cht/index.php?article_id=31&code=list&flag=detail&ids=21)說明緊急救護使用 119。轉換只在叫救護車、撥號等語境處理號碼，保留按壓次數、容量和其他數量。第 6、35 節引用本版既有的火災避難標題，核對[消防署逃生避難原則](https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=1468&article_id=20255)。沒有根據這幾份資料改寫其他醫療建議。
 
 感謝 [doggy8088/HowToLiveBetter](https://github.com/doggy8088/HowToLiveBetter) 的 `a46a3ba` 和 `86ec75e` 指出標題與交叉引用缺口。依 MIT 授權採用避難文字的兩處錨點修正，電話部分改用語境判斷，讓產生器從校正後的標題重建引用表。正文沿用 CC BY 4.0。五筆逐項取捨見[雙上游紀錄](UPSTREAM.md)。
+
+## 2026-12-30 轉換腳本的 CodeQL 警示
+
+`scripts/zh-tw/convert.mjs` 的 `sub()` 原本用同一個變數裝字串與正則，CodeQL 因此把一般字串當成沒跳脫的正則，報了 6 筆（#11 到 #16）。現在兩種型別分開處理，字串不再經過正則函式。
+
+驗證：用同一份已轉換的檔案樹各跑一次新舊腳本，到在地化改寫步驟為止輸出相同。那一步需要未轉換的上游檔案樹，兩版都在同一處停下，所以之後的替換只做了程式對照，沒有實際執行。下次用 `sync.sh` 同步時要留意「未匹配」清單。

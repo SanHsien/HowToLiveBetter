@@ -1,8 +1,20 @@
 name: CI
 
+# 只改維護紀錄的推送不跑，省 Actions 用量（docs/DECISIONS.md，2026-12-30）。
+# pull_request 不可加路徑過濾：這是必過檢查，沒跑就會讓 PR 一直卡住。
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - AGENTS.md
+      - FORK.md
+      - REVIEW.md
+      - ROADMAP.md
+      - docs/DECISIONS.md
+      - docs/DEVELOPMENT.md
+      - docs/UPSTREAM.md
+      - tools/upstream_baseline.json
+      - tools/upstream_root_baseline.json
   pull_request:
     branches: [main]
   workflow_dispatch:

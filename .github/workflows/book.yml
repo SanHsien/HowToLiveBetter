@@ -17,6 +17,13 @@ on:
       - book/**
       - docs/*.md
       - tools/**
+      # 以下是維護檔，不影響電子書內容
+      - '!docs/DECISIONS.md'
+      - '!docs/DEVELOPMENT.md'
+      - '!docs/UPSTREAM.md'
+      - '!tools/*.py'
+      - '!tools/dev_check.ps1'
+      - '!tools/upstream*_baseline.json'
       - .github/workflows/book.yml
   pull_request:
     paths:

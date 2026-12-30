@@ -2,18 +2,9 @@
 # 不建 EPUB、PDF，不發布，不使用憑證。
 name: 台灣在地用語檢查
 
+# 直推 main 時由 ci.yml 的 dev_check.ps1 跑同一支檢查，這裡只留 PR 與手動。
 on:
-  push:
-    branches: [main]
-    paths:
-      - README.md
-      - index.html
-      - book/**
-      - docs/*.md
-      - skills/**
-      - .claude/skills/**
-      - tools/check-zh-tw-locale.mjs
-      - .github/workflows/zh-tw-locale.yml
+  workflow_dispatch:
   pull_request:
     paths:
       - README.md
